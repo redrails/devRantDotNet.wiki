@@ -1,1 +1,1 @@
-Welcome to the devRantDotNet wiki!
+![](https://www.devrant.io/static/devrant/img/cartoon1.png)
