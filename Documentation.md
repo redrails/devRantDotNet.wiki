@@ -4,11 +4,13 @@ devRantDotNet is a C# wrapper library providing easy access to the devRant API. 
 -----
 ### Available methods
 
-| Method | Parameters | TYPE |   |
-|--------|------------|------|---|
-|GetRantsAsync() |SortType = SortType.algo (algo, top, recent) - Optional <br> limit=30 - Optional <br> skip=10 - Optional|List<Rant>|   |
-|GetRantAsync()|id - Required|Rant|   |
-|GetUserIdAsync()|username - Required|int|   |
-|GetProfileAsync()|id - Required|User|   |
-|SearchAsync()|term - Required|List<Rant>|   |
-|GetRandomRantAsync()||Rant| |
+`using dr = new devRant(){}`
+
+| Method | Parameters | TYPE | EXAMPLE | CALL |
+|--------|------------|------|---|---|
+|GetRantsAsync() |SortType = SortType.algo (algo, top, recent) - Optional <br> limit=30 - Optional <br> skip=10 - Optional|List<Rant>| `dr.GetRantAsync(SortType.recent, 20, 15)`  | [/api/devrant/rants?sort=recent&limit=20&skip=15&app=3](https://www.devrant.io/api/devrant/rants?sort=recent&limit=20&skip=15&app=3) |
+|GetRantAsync()|id - Required|Rant| `dr.GetRantAsync(455045)`  | [/api/devrant/rants/455045?app=3](https://www.devrant.io/api/devrant/rants/455045?app=3) |
+|GetUserIdAsync()|username - Required|int| `dr.GetUserIdAsync("px06")`  | [/api/get-user-id?username=px06&app=3](https://www.devrant.io/api/get-user-id?username=px06&app=3) |
+|GetProfileAsync()|id - Required|User| `dr.GetProfileAsync(428514)`  | [/api/users/428514?app=3](https://www.devrant.io/api/users/428514?app=3) |
+|SearchAsync()|term - Required|List<Rant>|  `dr.SearchAsync("hello world")` | [/api/devrant/search?term=hello world&app=3](https://www.devrant.io/api/devrant/search?term=hello%20world&app=3) |
+|GetRandomRantAsync()||Rant|`dr.GetRandomRantAsync()` | [/api/devrant/rants/surprise?app=3](https://www.devrant.io/api/devrant/rants/surprise?app=3) |
