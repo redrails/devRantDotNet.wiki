@@ -6,7 +6,7 @@ devRantDotNet is a C# wrapper library providing easy access to the devRant API. 
 
 | Method | Parameters | TYPE |   |
 |--------|------------|------|---|
-|GetRantsAsync() |SortType = SortType.algo (algo, top, recent) - Optional  limit=30 - Optional  skip=10 - Optional|List<Rant>|   |
+|GetRantsAsync() |SortType = SortType.algo (algo, top, recent) - Optional <br> limit=30 - Optional <br> skip=10 - Optional|List<Rant>|   |
 |GetRantAsync()|id - Required|Rant|   |
 |GetUserIdAsync()|username - Required|int|   |
 |GetProfileAsync()|id - Required|User|   |
