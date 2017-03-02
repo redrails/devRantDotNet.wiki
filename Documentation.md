@@ -14,3 +14,18 @@ devRantDotNet is a C# wrapper library providing easy access to the devRant API. 
 |GetProfileAsync()|id - Required|User| `dr.GetProfileAsync(428514)`  | [/api/users/428514?app=3](https://www.devrant.io/api/users/428514?app=3) |
 |SearchAsync()|term - Required|List<Rant>|  `dr.SearchAsync("hello world")` | [/api/devrant/search?term=hello world&app=3](https://www.devrant.io/api/devrant/search?term=hello%20world&app=3) |
 |GetRandomRantAsync()||Rant|`dr.GetRandomRantAsync()` | [/api/devrant/rants/surprise?app=3](https://www.devrant.io/api/devrant/rants/surprise?app=3) |
+
+### Examples
+
+
+
+### API Calls
+
+| Method | CALL |
+|--------|---|
+|GetRantsAsync() | [/api/devrant/rants?sort=recent&limit=20&skip=15&app=3](https://www.devrant.io/api/devrant/rants?sort=recent&limit=20&skip=15&app=3) |
+|GetRantAsync() | [/api/devrant/rants/455045?app=3](https://www.devrant.io/api/devrant/rants/455045?app=3) |
+|GetUserIdAsync() | [/api/get-user-id?username=px06&app=3](https://www.devrant.io/api/get-user-id?username=px06&app=3) |
+|GetProfileAsync() | [/api/users/428514?app=3](https://www.devrant.io/api/users/428514?app=3) |
+|SearchAsync() | [/api/devrant/search?term=hello world&app=3](https://www.devrant.io/api/devrant/search?term=hello%20world&app=3) |
+|GetRandomRantAsync() | [/api/devrant/rants/surprise?app=3](https://www.devrant.io/api/devrant/rants/surprise?app=3) |
