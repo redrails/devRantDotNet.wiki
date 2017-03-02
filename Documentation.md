@@ -21,40 +21,42 @@ You can see the [devRantTests](https://github.com/redrails/devRantDotNet/tree/ma
 
 This is a Console Application with [Newtonsoft.Json](https://www.nuget.org/packages/Newtonsoft.Json/) and devRantDotNet installed via nuget. 
 
-    class Program
+```c#
+class Program
+{
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
+        using (devRant d = new devRant())
         {
-            using (devRant d = new devRant())
+            // Getting all recent rants:
+            var allRants = d.GetRantsAsync(devRant.SortType.recent).Result;
+
+            // Find a rant by its id:
+            var rantById = d.GetRantAsync(455045).Result;
+
+            // Finding a user's id by their name (useful to find a profile):
+            var userByName = d.GetUserIdAsync("px06").Result;
+
+            // Getting a profile by Id, you can use the actual id if you know it or just use ther result from before:
+            var userProfile = d.GetProfileAsync(userByName);
+
+            // Finding result from a search:
+            var searchResults = d.SearchAsync("hello world").Result;
+
+            // You can iterate these results because it's a list:
+            Console.WriteLine(searchResults.Count);
+            searchResults.ForEach(s => Console.WriteLine(s.text));
+
+            // Finding a random rant with a score of 20 or more:
+            var randomRant = d.GetRandomRantAsync().Result;
+            if(randomRant.num_upvotes < 20)
             {
-                // Getting all recent rants:
-                var allRants = d.GetRantsAsync(devRant.SortType.recent).Result;
-
-                // Find a rant by its id:
-                var rantById = d.GetRantAsync(455045).Result;
-
-                // Finding a user's id by their name (useful to find a profile):
-                var userByName = d.GetUserIdAsync("px06").Result;
-
-                // Getting a profile by Id, you can use the actual id if you know it or just use ther result from before:
-                var userProfile = d.GetProfileAsync(userByName);
-
-                // Finding result from a search:
-                var searchResults = d.SearchAsync("hello world").Result;
-
-                // You can iterate these results because it's a list:
-                Console.WriteLine(searchResults.Count);
-                searchResults.ForEach(s => Console.WriteLine(s.text));
-
-                // Finding a random rant with a score of 20 or more:
-                var randomRant = d.GetRandomRantAsync().Result;
-                if(randomRant.num_upvotes < 20)
-                {
-                    throw new Exception(); // Could just be the API playing up here too
-                }
+                throw new Exception(); // Could just be the API playing up here too
             }
         }
     }
+}
+```
 
 ### API Calls
 
