@@ -46,8 +46,14 @@ devRantDotNet is a C# wrapper library providing easy access to the devRant API. 
 | rant_id | long - The Id of the rant that the comment belongs to |
 | body | string - The content of the comment |
 | num_upvotes | int - The number of up votes on the comment |
-| num_downvotes | long - The Id of the comment|
-
+| num_downvotes | int - The number of down votes on the comment |
+| score | int - The total score of the comment |
+| created_time | long - Time comment was created (milliseconds) |
+| vote_state | int - ? |
+| user_id | long - The id of the user who submitted the comment |
+| user_username | string - The username of the user who submitted the comment |
+| user_score | long - The score of the user who submitted the comment |
+| user_avatar | string - The URL of the avatar of the user who submitted the comment |
 
 ### Examples
 
