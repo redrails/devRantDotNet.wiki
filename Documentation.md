@@ -15,6 +15,19 @@ devRantDotNet is a C# wrapper library providing easy access to the devRant API. 
 |SearchAsync()|term - Required|List<Rant>|  `dr.SearchAsync("hello world")` |
 |GetRandomRantAsync()||Rant|`dr.GetRandomRantAsync()` |
 
+### Properties
+
+#### Rant
+
+| Property| Description|
+|---------|------------|
+| id | long - The Id of the rant |
+| text | string - The content of the rant |
+| num_upvotes | int - The number of up votes on the rant  |
+| num_downvotes | int - The number of down votes on the rant |
+| score | int - Total score of the rant |
+| created_time | long - Time rant was created (milliseconds) |
+
 ### Examples
 
 You can see the [devRantTests](https://github.com/redrails/devRantDotNet/tree/master/devRantTests) project for some play around sample code, however for convenience the below can be done.
