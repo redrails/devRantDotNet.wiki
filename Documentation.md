@@ -30,8 +30,7 @@ devRantDotNet is a C# wrapper library providing easy access to the devRant API. 
 | attachedImageUrl | string - The url of the attached image to the rant if there is any |
 | num_comments | string - Number of comments on the rant |
 | tags | string list - The tags on the rant |
-| vote_state | int - ? |
-| edited | bool - Has the rant been edited? |
+vote_state | int - The current user's vote state (`0` = no vote, `1` = ++, `-1` = --). Always `0` if the parameters `user_id`, `token_id` and `token_key` are missing (aka. not logged user) | edited | bool - Has the rant been edited? |
 | user_id | long - The id of the user who submitted the rant |
 | user_username | string - The username of the user who submitted the rant |
 | user_score | long - The score of the user who submitted the rant |
